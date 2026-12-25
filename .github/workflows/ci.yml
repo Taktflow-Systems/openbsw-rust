@@ -136,6 +136,10 @@ jobs:
       - name: Provision vcan0
         run: |
           sudo apt-get update
+          find /lib/modules/$(uname -r) -name "*can*" | head -40
+          grep -E "CONFIG_CAN(_RAW|_VCAN|_DEV)?[= ]" /boot/config-$(uname -r) || true
+          ls -d /lib/modules/$(uname -r)/build
+          apt-cache search "linux-(modules|source|image-unsigned)" | grep -E "azure|source|$(uname -r | cut -d- -f1)" | head -30
           sudo apt-get install -y "linux-modules-extra-$(uname -r)"
           sudo modprobe vcan
           sudo ip link add dev vcan0 type vcan
