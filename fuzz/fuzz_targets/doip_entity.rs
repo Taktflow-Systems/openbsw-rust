@@ -199,7 +199,10 @@ fuzz_target!(|data: &[u8]| {
                 let _ = entity.enable(Instant::from_nanos(now_ms.wrapping_mul(1_000_000)));
             }
         }
-        let _ = entity.poll(Instant::from_nanos(now_ms.wrapping_mul(1_000_000)), &mut net);
+        let _ = entity.poll(
+            Instant::from_nanos(now_ms.wrapping_mul(1_000_000)),
+            &mut net,
+        );
         now_ms = now_ms.wrapping_add(1);
     }
 
