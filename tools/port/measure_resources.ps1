@@ -62,7 +62,7 @@ $builds = @(
 )
 foreach ($build in $builds) {
     Invoke-Checked cargo @(
-        "+nightly", "rustc", "-p", "bsw-bsp-stm32", "--example", $build.example,
+        "+nightly-2026-03-14", "rustc", "-p", "bsw-bsp-stm32", "--example", $build.example,
         "--no-default-features", "--features", $build.feature,
         "--target", "thumbv7em-none-eabihf", "--release", "--", "-Z", "emit-stack-sizes"
     )
